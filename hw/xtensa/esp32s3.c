@@ -29,6 +29,7 @@
 #include "target/xtensa/cpu.h"
 
 #include "hw/misc/esp32s3_rtc_cntl.h"
+#include "hw/misc/esp32s3_reg.h"
 #include "hw/xtensa/esp32s3_intc.h"
 
 #include "hw/sd/dwc_sdmmc.h"
@@ -889,6 +890,8 @@ static void esp32s3_machine_init(MachineState *machine)
         sysbus_realize(SYS_BUS_DEVICE(&ss->gpio), &error_fatal);
         MemoryRegion *mr = sysbus_mmio_get_region(SYS_BUS_DEVICE(&ss->gpio), 0);
         memory_region_add_subregion_overlap(sys_mem, DR_REG_GPIO_BASE, mr, 0);
+        mr = sysbus_mmio_get_region(SYS_BUS_DEVICE(&ss->gpio), 1);
+        memory_region_add_subregion_overlap(sys_mem, DR_REG_IO_MUX_BASE, mr, 0);
     }
 
     {
@@ -1000,8 +1003,6 @@ static void esp32s3_machine_init(MachineState *machine)
     }
 
     esp32s3_soc_add_unimp_device(sys_mem, "esp32s3.rmt", DR_REG_RMT_BASE, 0x1000);
-    esp32s3_soc_add_unimp_device(sys_mem, "esp32s3.iomux", DR_REG_IO_MUX_BASE, 0x2000);
-
     
     esp32s3_machine_init_sd(ss);
 
@@ -1129,4 +1130,3 @@ static void esp32s3_machine_type_init(void)
 }
 
 type_init(esp32s3_machine_type_init);
-

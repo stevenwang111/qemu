@@ -612,6 +612,17 @@ static void esp32_soc_init(Object *obj)
     object_property_add_alias(obj, "serial2", OBJECT(&s->uart[2]), "chardev");
 
     object_initialize_child(obj, "gpio", &s->gpio, TYPE_ESP32_GPIO);
+    /*
+     * Keep the classic ESP32's basic low-bank registers configured at the
+     * SoC boundary.  Other ESP32 GPIO variants provide their own layout.
+     */
+    s->gpio.out_off = 0x04;
+    s->gpio.out_w1ts_off = 0x08;
+    s->gpio.out_w1tc_off = 0x0c;
+    s->gpio.enable_off = 0x20;
+    s->gpio.enable_w1ts_off = 0x24;
+    s->gpio.enable_w1tc_off = 0x28;
+    s->gpio.in_off = 0x3c;
 
     object_initialize_child(obj, "dport", &s->dport, TYPE_ESP32_DPORT);
 

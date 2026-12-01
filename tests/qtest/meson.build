@@ -275,6 +275,8 @@ qtests_riscv32 = \
 qtests_riscv64 = \
   (unpack_edk2_blobs ? ['bios-tables-test'] : [])
 
+qtests_xtensa = ['esp32s3-gpio-test']
+
 qos_test_ss = ss.source_set()
 qos_test_ss.add(
   'ac97-test.c',
@@ -345,6 +347,7 @@ qtests = {
   'cdrom-test': files('boot-sector.c'),
   'dbus-vmstate-test': files('migration-helpers.c') + dbus_vmstate1,
   'erst-test': files('erst-test.c'),
+  'esp32s3-gpio-test': [],
   'ivshmem-test': [rt, '../../contrib/ivshmem-server/ivshmem-server.c'],
   'migration-test': migration_files,
   'pxe-test': files('boot-sector.c'),
